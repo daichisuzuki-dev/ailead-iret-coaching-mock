@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ailead Sales Coaching - KDDIアイレット様 モック</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    background: #fafafa;
+    color: #1f2937;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mock-tabs {
+    background: #1f2937;
+    padding: 10px 24px;
+    display: flex;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .mock-tab {
+    background: transparent;
+    color: #d1d5db;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .mock-tab:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .mock-tab.active { background: #3b82f6; color: #fff; }
+  .mock-badge {
+    margin-left: auto;
+    color: #9ca3af;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+  }
+
+  .app { display: flex; min-height: calc(100vh - 52px); }
+
+  .sidebar {
+    width: 220px;
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 12px;
+    flex-shrink: 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px 6px;
+    margin-bottom: 2px;
+  }
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .logo-text { font-size: 20px; font-weight: 700; color: #1f2937; letter-spacing: -0.5px; }
+  .logo-sub { font-size: 11px; color: #6b7280; padding: 0 10px 20px; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #4b5563;
+    cursor: pointer;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover { background: #f3f4f6; }
+  .nav-item.active { background: #f3f4f6; color: #1f2937; font-weight: 500; }
+  .nav-icon { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+  }
+  .company-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #4b5563;
+    cursor: pointer;
+  }
+  .company-pill:hover { background: #f3f4f6; }
+  .company-icon {
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #dc2626;
+  }
+  .account-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-top: 4px;
+    color: #4b5563;
+    font-size: 13px;
+  }
+  .account-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e0e7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4f46e5;
+    font-size: 11px;
+  }
+
+  .main { flex: 1; padding: 32px 40px; overflow-x: auto; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .page-title { font-size: 20px; font-weight: 700; color: #1f2937; margin-bottom: 22px; }
+
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #3b82f6;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 6px 0;
+    margin-bottom: 8px;
+  }
+  .breadcrumb:hover { text-decoration: underline; }
+
+  .member-link {
+    color: #1d4ed8;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .member-link:hover { text-decoration: underline; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px 26px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    border: 1px solid #f3f4f6;
+  }
+  .stat-label { font-size: 13px; color: #6b7280; margin-bottom: 14px; }
+  .stat-value { font-size: 36px; font-weight: 700; color: #1f2937; line-height: 1; }
+  .stat-unit { font-size: 14px; color: #6b7280; font-weight: 500; margin-left: 4px; }
+  .stat-sub { font-size: 12px; color: #9ca3af; margin-top: 8px; }
+
+  .toolbar {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    border: 1px solid #f3f4f6;
+  }
+  .search-input {
+    flex: 1;
+    max-width: 320px;
+    padding: 9px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus { border-color: #3b82f6; }
+  .btn {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #4b5563;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: #f9fafb; }
+  .btn-primary { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+  .btn-primary:hover { background: #2563eb; }
+
+  .table-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #f3f4f6;
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    background: #fafafa;
+    padding: 13px 16px;
+    text-align: left;
+    font-weight: 500;
+    color: #6b7280;
+    font-size: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+  }
+  thead th .sort { color: #d1d5db; margin-left: 4px; }
+  tbody tr { border-bottom: 1px solid #f3f4f6; cursor: pointer; }
+  tbody tr:hover { background: #fafafa; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 14px 16px; color: #1f2937; vertical-align: middle; }
+  .member-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ext-icon { color: #9ca3af; font-size: 12px; }
+
+  .role-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 52px;
+    text-align: center;
+  }
+  .role-veteran { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .role-mid { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .role-new { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+
+  .grade-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+  }
+  .grade-A { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .grade-B { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .grade-C { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+  .grade-D { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+  .score-good { color: #059669; font-weight: 600; }
+  .score-mid { color: #d97706; font-weight: 600; }
+  .score-low { color: #dc2626; font-weight: 600; }
+
+  .bar-mini {
+    display: inline-block;
+    width: 60px;
+    height: 6px;
+    background: #f3f4f6;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-mini-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: 3px;
+  }
+  .bar-mini-fill.low { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+  .bar-mini-fill.bad { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+  .report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .chart-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px 26px;
+    border: 1px solid #f3f4f6;
+  }
+  .chart-title { font-size: 14px; font-weight: 600; color: #1f2937; margin-bottom: 4px; }
+  .chart-sub { font-size: 12px; color: #9ca3af; margin-bottom: 18px; }
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-wrap-tall { position: relative; height: 300px; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    border: 1px solid #f3f4f6;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .kpi-label { font-size: 12px; color: #6b7280; }
+  .kpi-value { font-size: 24px; font-weight: 700; color: #1f2937; }
+  .kpi-delta { font-size: 12px; display: inline-flex; align-items: center; gap: 3px; }
+  .kpi-delta.up { color: #059669; }
+  .kpi-delta.down { color: #dc2626; }
+
+  .detail-header {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px 28px;
+    border: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+  .detail-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .detail-info { flex: 1; }
+  .detail-name { font-size: 18px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+  .detail-meta { font-size: 12px; color: #6b7280; display: flex; gap: 14px; flex-wrap: wrap; }
+  .detail-grade {
+    font-size: 42px;
+    font-weight: 700;
+    color: #15803d;
+  }
+  .detail-grade-label { font-size: 11px; color: #6b7280; text-align: center; }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .full-card { grid-column: span 2; }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ai-summary {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #1e3a8a;
+  }
+  .ai-badge {
+    display: inline-block;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .score-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .score-item:last-child { border: none; }
+  .score-name { flex: 1; font-size: 13px; color: #1f2937; }
+  .score-bar-bg {
+    flex: 2;
+    height: 10px;
+    background: #f3f4f6;
+    border-radius: 5px;
+    margin: 0 16px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: 5px;
+  }
+  .score-value { font-size: 13px; font-weight: 600; color: #1f2937; width: 40px; text-align: right; }
+
+  .highlight {
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .highlight-good { background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .highlight-bad { background: #fffbeb; border: 1px solid #fde68a; }
+  .highlight-time {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #059669;
+  }
+  .highlight-bad .highlight-time { color: #b45309; }
+  .highlight-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .highlight-tag.good { background: #dcfce7; color: #15803d; }
+  .highlight-tag.bad { background: #fef3c7; color: #92400e; }
+  .highlight-text { color: #374151; margin-top: 4px; }
+
+  .clip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #2563eb;
+    background: #fff;
+    border: 1px solid #bfdbfe;
+    padding: 3px 10px;
+    border-radius: 14px;
+    margin-left: 8px;
+    cursor: pointer;
+  }
+  .clip-btn:hover { background: #eff6ff; }
+
+  .timeline-track {
+    display: flex;
+    width: 100%;
+    height: 20px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .timeline-seg { height: 100%; position: relative; }
+  .timeline-seg.ourside { background: #93c5fd; }
+  .timeline-seg.customer { background: #a7f3d0; }
+  .timeline-seg.silence { background: #e5e7eb; }
+  .timeline-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6b7280;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .timeline-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #9ca3af;
+    margin-top: 4px;
+  }
+
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .tag {
+    background: #f3f4f6;
+    color: #4b5563;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+
+  .diff-card {
+    background: linear-gradient(135deg, #fef3c7 0%, #fef9e7 100%);
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .diff-title { font-size: 13px; font-weight: 700; color: #92400e; margin-bottom: 8px; }
+  .diff-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #fde68a;
+  }
+  .diff-row:last-child { border: none; }
+  .diff-label { color: #78350f; }
+  .diff-values { display: flex; gap: 16px; color: #92400e; font-weight: 600; }
+
+  .coaching-card {
+    background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%);
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+    padding: 18px 22px;
+  }
+  .coaching-title { font-size: 13px; font-weight: 700; color: #5b21b6; margin-bottom: 10px; }
+  .coaching-item {
+    background: #fff;
+    border: 1px solid #ddd6fe;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .coaching-item:last-child { margin-bottom: 0; }
+  .coaching-arrow { color: #7c3aed; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="mock-tabs">
+  <button class="mock-tab active" onclick="switchTab('list', this)">メンバー一覧</button>
+  <button class="mock-tab" onclick="switchTab('report', this)">組織レポート</button>
+  <div class="mock-badge">ailead Sales Coaching / KDDIアイレット様 向けモック（メンバー名クリックで個別分析へ）</div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">a</div>
+      <div class="logo-text">ailead</div>
+    </div>
+    <div class="logo-sub">Sales Coaching</div>
+
+    <div class="nav-item active" onclick="switchTab('list', null, 0)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      メンバー
+    </div>
+    <div class="nav-item" onclick="switchTab('report', null, 1)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+      </svg>
+      組織レポート
+    </div>
+    <div class="nav-item" style="opacity:0.5">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+      </svg>
+      商談一覧
+    </div>
+    <div class="nav-item" style="opacity:0.5">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+      設定
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="company-pill">
+        <div class="company-icon">K</div>
+        株式会社KDDIアイレット
+        <svg style="margin-left:auto" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="account-pill">
+        <div class="account-avatar">上</div>
+        上原子 様
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ============ Page 1: List ============ -->
+    <div class="page active" id="page-list">
+      <h1 class="page-title">メンバー一覧 — AI・クラウドセールス本部 / コンサルティングセールス部</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">対象メンバー</div>
+          <div class="stat-value">15<span class="stat-unit">名</span></div>
+          <div class="stat-sub">ベテラン3 / 中堅5 / 新人7</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">チーム平均 受注率</div>
+          <div class="stat-value">34<span class="stat-unit">%</span></div>
+          <div class="stat-sub">前月比 +2pt</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">新人の立ち上がり進捗</div>
+          <div class="stat-value">62<span class="stat-unit">%</span></div>
+          <div class="stat-sub">ベテラン型到達度の平均</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">直近30日 商談数</div>
+          <div class="stat-value">187<span class="stat-unit">件</span></div>
+          <div class="stat-sub">録画解析完了</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" class="search-input" placeholder="メンバー名で検索">
+        <button class="btn">⚙ 表示項目</button>
+        <button class="btn">⬇ CSV</button>
+        <button class="btn">≡ 役割フィルター</button>
+        <button class="btn btn-primary" style="margin-left:auto">+ ベテラン型化レポート</button>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>メンバー名 <span class="sort">↕</span></th>
+              <th>役割 <span class="sort">↕</span></th>
+              <th>ベテラン型スコア <span class="sort">↕</span></th>
+              <th>受注率 <span class="sort">↕</span></th>
+              <th>商談数/月 <span class="sort">↕</span></th>
+              <th>要件ヒアリング <span class="sort">↕</span></th>
+              <th>「なぜ」質問 <span class="sort">↕</span></th>
+              <th>決裁者同席率 <span class="sort">↕</span></th>
+            </tr>
+          </thead>
+          <tbody id="member-tbody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 22px; padding: 16px 20px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; font-size: 13px; color: #1e3a8a;">
+        💡 <strong>ハイパフォーマー分析（宮田様）を基準に、全メンバーのベテラン型化スコアを算出</strong> — 新人の育成ギャップを具体数値で把握し、個別コーチングに活用可能。
+      </div>
+    </div>
+
+    <!-- ============ Page 2: Report ============ -->
+    <div class="page" id="page-report">
+      <h1 class="page-title">組織レポート — コンサルティングセールス部</h1>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">今月の商談数</div>
+          <div class="kpi-value">187件</div>
+          <div class="kpi-delta up">▲ 前月比 +18件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">チーム平均 受注率</div>
+          <div class="kpi-value">34%</div>
+          <div class="kpi-delta up">▲ 前月比 +2pt</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">新人の平均型スコア</div>
+          <div class="kpi-value">40 <span style="font-size:14px;color:#6b7280;font-weight:500">/ 100</span></div>
+          <div class="kpi-delta up">▲ 前月比 +4pt</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">教材化クリップ</div>
+          <div class="kpi-value">38本</div>
+          <div class="kpi-delta up">▲ 宮田様商談から自動抽出</div>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <div class="chart-card">
+          <div class="chart-title">受注率の推移（役割別）</div>
+          <div class="chart-sub">直近6ヶ月 / ベテラン・中堅・新人</div>
+          <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">ベテラン型スコア分布</div>
+          <div class="chart-sub">15名の現在地 (100点満点)</div>
+          <div class="chart-wrap"><canvas id="chartDistribution"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">コンピテンシー平均（役割別）</div>
+          <div class="chart-sub">ベテラン vs 中堅 vs 新人 の差分</div>
+          <div class="chart-wrap"><canvas id="chartRadar"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">新人の立ち上がり曲線</div>
+          <div class="chart-sub">入社月からの型スコア推移</div>
+          <div class="chart-wrap"><canvas id="chartOnboarding"></canvas></div>
+        </div>
+        <div class="chart-card full-card" style="grid-column: span 2">
+          <div class="chart-title">行動指標の分布 — 要件ヒアリング時間 × 決裁者同席率</div>
+          <div class="chart-sub">バブルサイズ = 商談数 / 色 = 役割</div>
+          <div class="chart-wrap-tall"><canvas id="chartScatter"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Page 3: Detail ============ -->
+    <div class="page" id="page-detail">
+      <div class="breadcrumb" onclick="backToList()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+        一覧に戻る
+      </div>
+      <h1 class="page-title" id="detail-title">個別分析</h1>
+
+      <div class="detail-header">
+        <div class="detail-avatar" id="detail-avatar">宮</div>
+        <div class="detail-info">
+          <div class="detail-name" id="detail-name">宮田 雅央（ミヤタ マサヒサ）_DUMMY001</div>
+          <div class="detail-meta">
+            <span>📅 分析期間: 2025/10 - 2026/3</span>
+            <span>🎯 分析対象商談: <span id="detail-count">22件</span></span>
+            <span>🏷️ 役割: <span id="detail-role">ベテラン</span></span>
+            <span>📊 チーム内順位: <span id="detail-rank">1 / 15</span></span>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <div class="detail-grade" id="detail-grade">A+</div>
+          <div class="detail-grade-label">ベテラン型グレード</div>
+        </div>
+        <div style="text-align:center">
+          <div class="detail-grade" id="detail-score" style="color:#059669">94</div>
+          <div class="detail-grade-label">型スコア / 100</div>
+        </div>
+        <div style="text-align:center">
+          <span class="role-pill role-veteran" style="font-size:13px;padding:6px 18px">教材基準</span>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+
+        <div class="chart-card full-card">
+          <div class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            AI サマリー — 宮田様の勝ちパターン
+          </div>
+          <div class="ai-summary">
+            <div class="ai-badge">✨ ailead × AI分析 による自動生成</div>
+            <p>宮田様は <strong>要件ヒアリングの深さ（平均48分 / チーム平均22分）</strong> と <strong>決裁者への同席率（83% / チーム平均38%）</strong> において、チームで突出した行動特性を持っています。特に初回商談では必ず <strong>「3年後の御社の状態」</strong> を問う質問を冒頭5分以内に投入し、顧客の中長期ビジョンから逆算した提案設計を実現。また、「なぜ」を用いた深掘り質問は1商談平均7.2回（新人平均 1.3回）と、<strong>5倍以上の課題解像度</strong> を引き出しています。<br><br>この行動パターンを言語化・動画クリップ化し、新人・中堅メンバーの育成教材として展開することで、<strong>組織全体の受注率底上げが期待できます</strong>。</p>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="section-title">コンピテンシー評価（5.0満点）</div>
+          <div class="score-item">
+            <div class="score-name">要件ヒアリング力</div>
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:98%"></div></div>
+            <div class="score-value">4.9</div>
+          </div>
+          <div class="score-item">
+            <div class="score-name">仮説構築力</div>
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:96%"></div></div>
+            <div class="score-value">4.8</div>
+          </div>
+          <div class="score-item">
+            <div class="score-name">顧客心理理解</div>
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:94%"></div></div>
+            <div class="score-value">4.7</div>
+          </div>
+          <div class="score-item">
+            <div class="score-name">決裁者アプローチ</div>
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:92%"></div></div>
+            <div class="score-value">4.6</div>
+          </div>
+          <div class="score-item">
+            <div class="score-name">フォローアップ力</div>
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%"></div></div>
+            <div class="score-value">4.5</div>
+          </div>
+          <div class="score-item">
+            <div class="score-name">クロージング力</div>
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:88%"></div></div>
+            <div class="score-value">4.4</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="section-title">コンピテンシー レーダー（本人 vs 全体平均）</div>
+          <div class="chart-wrap"><canvas id="chartDetailRadar"></canvas></div>
+        </div>
+
+        <div class="chart-card full-card">
+          <div class="section-title">話者タイムライン — 代表商談（2026/3/15 A社 大手製造業・AWS基盤刷新）</div>
+          <div class="timeline-track" id="speakerTimeline"></div>
+          <div class="timeline-scale">
+            <span>00:00</span><span>12:00</span><span>24:00</span><span>36:00</span><span>48:00</span><span>60:00</span>
+          </div>
+          <div class="timeline-legend">
+            <span><span class="legend-dot" style="background:#93c5fd"></span>宮田様 (42.3%)</span>
+            <span><span class="legend-dot" style="background:#a7f3d0"></span>顧客 (51.8%)</span>
+            <span><span class="legend-dot" style="background:#e5e7eb"></span>無音 / 雑音 (5.9%)</span>
+          </div>
+          <div style="margin-top:12px; font-size:12px; color:#6b7280;">
+            → 顧客発言率 51.8%（チーム平均 34%）。<strong>宮田様が「話させる」商談設計</strong>になっている。
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="section-title">🌟 ベテラン型ハイライト（教材化候補）</div>
+          <div class="highlight highlight-good">
+            <div class="highlight-time">⏱ 12:34 〜 14:02</div>
+            <span class="highlight-tag good">要件ヒアリング</span>
+            <span class="clip-btn">▶ 教材クリップ #1</span>
+            <div class="highlight-text">「3年後、御社の事業ポートフォリオはどうなっている想定ですか? それに対してこの基盤刷新がどう位置づくかを一緒に整理させてください」— 冒頭で長期視点を提示し、顧客の中長期ビジョンを引き出す。</div>
+          </div>
+          <div class="highlight highlight-good">
+            <div class="highlight-time">⏱ 28:15 〜 30:22</div>
+            <span class="highlight-tag good">仮説構築</span>
+            <span class="clip-btn">▶ 教材クリップ #2</span>
+            <div class="highlight-text">顧客の発言から「実は現ベンダーのPM体制に不満がある」と仮説立てし、「もし仮に〇〇だとしたら、どう進めたいですか?」と反応を試す質問を投入。</div>
+          </div>
+          <div class="highlight highlight-good">
+            <div class="highlight-time">⏱ 44:03 〜 45:20</div>
+            <span class="highlight-tag good">決裁者同席</span>
+            <span class="clip-btn">▶ 教材クリップ #3</span>
+            <div class="highlight-text">「次回は情シス部長だけでなく、CFO様にも同席いただけませんか? 予算の優先順位を直接お伺いしたい」— 決裁者同席を自然に依頼。</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="section-title">📊 新人との差分（中堅・新人との比較）</div>
+          <div class="diff-card">
+            <div class="diff-title">要件ヒアリング時間</div>
+            <div class="diff-row">
+              <div class="diff-label">宮田様（ベテラン）</div>
+              <div class="diff-values"><span>48分</span><span style="color:#6b7280">基準</span></div>
+            </div>
+            <div class="diff-row">
+              <div class="diff-label">中堅平均</div>
+              <div class="diff-values"><span>28分</span><span style="color:#dc2626">-42%</span></div>
+            </div>
+            <div class="diff-row">
+              <div class="diff-label">新人平均</div>
+              <div class="diff-values"><span>15分</span><span style="color:#dc2626">-69%</span></div>
+            </div>
+          </div>
+          <div class="diff-card">
+            <div class="diff-title">「なぜ」質問の回数 / 商談</div>
+            <div class="diff-row">
+              <div class="diff-label">宮田様</div>
+              <div class="diff-values"><span>7.2回</span><span style="color:#6b7280">基準</span></div>
+            </div>
+            <div class="diff-row">
+              <div class="diff-label">中堅平均</div>
+              <div class="diff-values"><span>3.5回</span><span style="color:#dc2626">-51%</span></div>
+            </div>
+            <div class="diff-row">
+              <div class="diff-label">新人平均</div>
+              <div class="diff-values"><span>1.3回</span><span style="color:#dc2626">-82%</span></div>
+            </div>
+          </div>
+          <div class="diff-card">
+            <div class="diff-title">決裁者同席率</div>
+            <div class="diff-row">
+              <div class="diff-label">宮田様</div>
+              <div class="diff-values"><span>83%</span><span style="color:#6b7280">基準</span></div>
+            </div>
+            <div class="diff-row">
+              <div class="diff-label">中堅平均</div>
+              <div class="diff-values"><span>52%</span><span style="color:#dc2626">-37%</span></div>
+            </div>
+            <div class="diff-row">
+              <div class="diff-label">新人平均</div>
+              <div class="diff-values"><span>24%</span><span style="color:#dc2626">-71%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card full-card">
+          <div class="section-title">🎯 新人コーチング提案（マネージャー向け自動生成）</div>
+          <div class="coaching-card">
+            <div class="coaching-title">高橋 翔太_DUMMY10 さん（新人 / 入社4ヶ月）の次の1on1テーマ案</div>
+            <div class="coaching-item">
+              <span class="coaching-arrow">①</span>
+              <div><strong>「要件ヒアリングの深堀り」</strong> — 現在15分/商談 → 目標25分。宮田様の <strong>教材クリップ #1（"3年後"質問）</strong> を事前視聴を推奨</div>
+            </div>
+            <div class="coaching-item">
+              <span class="coaching-arrow">②</span>
+              <div><strong>「なぜ」質問の回数を増やす</strong> — 現在1.1回/商談 → 目標3回。2週間の試行後に商談録画をレビュー</div>
+            </div>
+            <div class="coaching-item">
+              <span class="coaching-arrow">③</span>
+              <div><strong>決裁者同席の打診練習</strong> — 宮田様の <strong>教材クリップ #3</strong> を参考に、次回C社商談で実践</div>
+            </div>
+            <div class="coaching-item">
+              <span class="coaching-arrow">④</span>
+              <div><strong>宮田様商談への同席を月3回</strong> — 山田部長にアレンジ依頼（自動カレンダー提案済み）</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card full-card">
+          <div class="section-title">🏷 頻出キーワード（宮田様の商談での特徴語）</div>
+          <div class="tag-row">
+            <span class="tag">3年後 (38)</span>
+            <span class="tag">逆算 (29)</span>
+            <span class="tag">PM体制 (24)</span>
+            <span class="tag">決裁プロセス (22)</span>
+            <span class="tag">なぜ (158)</span>
+            <span class="tag">仮に〇〇だとしたら (41)</span>
+            <span class="tag">ご一緒に (36)</span>
+            <span class="tag">前回おっしゃっていた (28)</span>
+            <span class="tag">CFO (18)</span>
+            <span class="tag">中長期ビジョン (15)</span>
+            <span class="tag">費用対効果 (12)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const members = [
+  { id: 1, name: "宮田 雅央_DUMMY01", role: "ベテラン", roleCls: "role-veteran", score: 94, grade: "A+", gradeCls: "grade-A", winRate: 62, deals: 22, hrTime: 48, whyCount: 7.2, decRate: 83 },
+  { id: 2, name: "山田 達也_DUMMY02", role: "ベテラン", roleCls: "role-veteran", score: 91, grade: "A", gradeCls: "grade-A", winRate: 58, deals: 18, hrTime: 45, whyCount: 6.8, decRate: 78 },
+  { id: 3, name: "佐藤 隆_DUMMY03", role: "ベテラン", roleCls: "role-veteran", score: 88, grade: "A", gradeCls: "grade-A", winRate: 55, deals: 20, hrTime: 42, whyCount: 6.2, decRate: 72 },
+  { id: 4, name: "田中 聡_DUMMY04", role: "中堅", roleCls: "role-mid", score: 76, grade: "B+", gradeCls: "grade-B", winRate: 46, deals: 16, hrTime: 32, whyCount: 4.1, decRate: 58 },
+  { id: 5, name: "鈴木 誠_DUMMY05", role: "中堅", roleCls: "role-mid", score: 72, grade: "B+", gradeCls: "grade-B", winRate: 43, deals: 17, hrTime: 30, whyCount: 3.9, decRate: 55 },
+  { id: 6, name: "伊藤 優_DUMMY06", role: "中堅", roleCls: "role-mid", score: 68, grade: "B", gradeCls: "grade-B", winRate: 38, deals: 14, hrTime: 28, whyCount: 3.5, decRate: 52 },
+  { id: 7, name: "渡辺 隆司_DUMMY07", role: "中堅", roleCls: "role-mid", score: 65, grade: "B", gradeCls: "grade-B", winRate: 36, deals: 15, hrTime: 26, whyCount: 3.2, decRate: 48 },
+  { id: 8, name: "中村 亜希_DUMMY08", role: "中堅", roleCls: "role-mid", score: 62, grade: "B", gradeCls: "grade-B", winRate: 34, deals: 13, hrTime: 25, whyCount: 3.0, decRate: 45 },
+  { id: 9, name: "高橋 翔太_DUMMY10", role: "新人", roleCls: "role-new", score: 48, grade: "C+", gradeCls: "grade-C", winRate: 22, deals: 11, hrTime: 20, whyCount: 1.8, decRate: 32 },
+  { id: 10, name: "小林 美咲_DUMMY11", role: "新人", roleCls: "role-new", score: 46, grade: "C+", gradeCls: "grade-C", winRate: 20, deals: 10, hrTime: 19, whyCount: 1.6, decRate: 30 },
+  { id: 11, name: "加藤 光_DUMMY12", role: "新人", roleCls: "role-new", score: 42, grade: "C", gradeCls: "grade-C", winRate: 18, deals: 9, hrTime: 17, whyCount: 1.4, decRate: 28 },
+  { id: 12, name: "斎藤 紘_DUMMY13", role: "新人", roleCls: "role-new", score: 40, grade: "C", gradeCls: "grade-C", winRate: 15, deals: 8, hrTime: 16, whyCount: 1.2, decRate: 25 },
+  { id: 13, name: "吉田 結衣_DUMMY14", role: "新人", roleCls: "role-new", score: 38, grade: "C", gradeCls: "grade-C", winRate: 12, deals: 7, hrTime: 14, whyCount: 1.1, decRate: 22 },
+  { id: 14, name: "山本 拓真_DUMMY15", role: "新人", roleCls: "role-new", score: 35, grade: "D+", gradeCls: "grade-D", winRate: 10, deals: 7, hrTime: 12, whyCount: 0.9, decRate: 18 },
+  { id: 15, name: "松本 蒼_DUMMY16", role: "新人", roleCls: "role-new", score: 32, grade: "D+", gradeCls: "grade-D", winRate: 8, deals: 6, hrTime: 11, whyCount: 0.8, decRate: 15 },
+];
+
+// Render member table
+function renderTable() {
+  const tbody = document.getElementById('member-tbody');
+  const scoreClass = (v, thresholds) => v >= thresholds[0] ? 'score-good' : v >= thresholds[1] ? 'score-mid' : 'score-low';
+  const barFillClass = (v) => v >= 70 ? '' : v >= 45 ? 'low' : 'bad';
+  tbody.innerHTML = members.map((m, idx) => `
+    <tr onclick="openDetail(${idx})">
+      <td><span class="member-cell member-link">${m.name}<span class="ext-icon">↗</span></span></td>
+      <td><span class="role-pill ${m.roleCls}">${m.role}</span></td>
+      <td>
+        <span class="bar-mini"><span class="bar-mini-fill ${barFillClass(m.score)}" style="width:${m.score}%"></span></span>
+        <strong>${m.score}</strong>
+      </td>
+      <td class="${scoreClass(m.winRate, [50, 30])}">${m.winRate}%</td>
+      <td>${m.deals}件</td>
+      <td class="${scoreClass(m.hrTime, [35, 20])}">${m.hrTime}分</td>
+      <td class="${scoreClass(m.whyCount, [5, 2.5])}">${m.whyCount}回</td>
+      <td class="${scoreClass(m.decRate, [60, 35])}">${m.decRate}%</td>
+    </tr>
+  `).join('');
+}
+
+// Tab switching
+function switchTab(tab, btn, navIdx) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mock-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach((n, i) => {
+    n.classList.remove('active');
+    if (i === navIdx) n.classList.add('active');
+  });
+  if (btn) btn.classList.add('active');
+  else {
+    const tabs = document.querySelectorAll('.mock-tab');
+    if (tab === 'list') tabs[0].classList.add('active');
+    if (tab === 'report') tabs[1].classList.add('active');
+  }
+  document.getElementById('page-' + tab).classList.add('active');
+  if (tab === 'report') { setTimeout(renderReportCharts, 50); }
+  if (tab === 'detail') { setTimeout(renderDetailCharts, 50); }
+}
+
+function openDetail(idx) {
+  const m = members[idx];
+  document.getElementById('detail-name').textContent = m.name;
+  document.getElementById('detail-avatar').textContent = m.name.charAt(0);
+  document.getElementById('detail-grade').textContent = m.grade;
+  document.getElementById('detail-score').textContent = m.score;
+  document.getElementById('detail-role').textContent = m.role;
+  document.getElementById('detail-rank').textContent = `${idx + 1} / ${members.length}`;
+  document.getElementById('detail-count').textContent = `${m.deals}件`;
+  const gradeEl = document.getElementById('detail-grade');
+  gradeEl.style.color = m.grade.startsWith('A') ? '#15803d' : m.grade.startsWith('B') ? '#1d4ed8' : m.grade.startsWith('C') ? '#b45309' : '#b91c1c';
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mock-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-detail').classList.add('active');
+  setTimeout(renderDetailCharts, 50);
+}
+
+function backToList() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-list').classList.add('active');
+  document.querySelectorAll('.mock-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.mock-tab')[0].classList.add('active');
+}
+
+// Charts
+let reportCharts = {};
+function renderReportCharts() {
+  Object.values(reportCharts).forEach(c => c && c.destroy && c.destroy());
+
+  reportCharts.trend = new Chart(document.getElementById('chartTrend'), {
+    type: 'line',
+    data: {
+      labels: ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04'],
+      datasets: [
+        { label: 'ベテラン', data: [56, 57, 58, 58, 59, 58], borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', tension: 0.3, borderWidth: 2 },
+        { label: '中堅', data: [35, 36, 38, 39, 40, 39], borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', tension: 0.3, borderWidth: 2 },
+        { label: '新人', data: [8, 10, 12, 14, 16, 18], borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.1)', tension: 0.3, borderWidth: 2 },
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } } }
+  });
+
+  const buckets = [0,0,0,0,0];
+  members.forEach(m => {
+    if (m.score < 40) buckets[0]++;
+    else if (m.score < 55) buckets[1]++;
+    else if (m.score < 70) buckets[2]++;
+    else if (m.score < 85) buckets[3]++;
+    else buckets[4]++;
+  });
+  reportCharts.dist = new Chart(document.getElementById('chartDistribution'), {
+    type: 'bar',
+    data: {
+      labels: ['〜39 (D)', '40-54 (C)', '55-69 (B)', '70-84 (B+)', '85- (A)'],
+      datasets: [{ label: '人数', data: buckets, backgroundColor: ['#fecaca','#fde68a','#bfdbfe','#93c5fd','#86efac'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+  });
+
+  reportCharts.radar = new Chart(document.getElementById('chartRadar'), {
+    type: 'radar',
+    data: {
+      labels: ['要件HR', '仮説構築', '顧客心理', '決裁者AP', 'フォロー', 'クロージング'],
+      datasets: [
+        { label: 'ベテラン', data: [4.8, 4.7, 4.6, 4.6, 4.4, 4.5], borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.15)', borderWidth: 2 },
+        { label: '中堅', data: [3.2, 3.4, 3.3, 3.0, 3.2, 3.3], borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.15)', borderWidth: 2 },
+        { label: '新人', data: [1.8, 2.0, 1.9, 1.5, 1.8, 1.7], borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.15)', borderWidth: 2 },
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { r: { beginAtZero: true, max: 5 } } }
+  });
+
+  reportCharts.onboarding = new Chart(document.getElementById('chartOnboarding'), {
+    type: 'line',
+    data: {
+      labels: ['入社月', '+1ヶ月', '+2ヶ月', '+3ヶ月', '+4ヶ月', '+5ヶ月', '+6ヶ月'],
+      datasets: [
+        { label: '高橋 翔太_DUMMY10', data: [15, 22, 30, 38, 45, 48, null], borderColor: '#3b82f6', tension: 0.3, borderWidth: 2 },
+        { label: '小林 美咲_DUMMY11', data: [14, 20, 27, 34, 40, 46, null], borderColor: '#8b5cf6', tension: 0.3, borderWidth: 2 },
+        { label: '加藤 光_DUMMY12', data: [12, 18, 24, 30, 36, 42, null], borderColor: '#f59e0b', tension: 0.3, borderWidth: 2 },
+        { label: '新人平均（目標ライン）', data: [15, 23, 32, 40, 48, 55, 60], borderColor: '#10b981', borderDash: [5, 5], tension: 0.3, borderWidth: 2, pointStyle: false },
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, max: 70, title: { display: true, text: 'ベテラン型スコア' } } } }
+  });
+
+  const colorByRole = (role) => role === 'ベテラン' ? 'rgba(5,150,105,0.6)' : role === '中堅' ? 'rgba(59,130,246,0.6)' : 'rgba(245,158,11,0.6)';
+  reportCharts.scatter = new Chart(document.getElementById('chartScatter'), {
+    type: 'bubble',
+    data: {
+      datasets: members.map(m => ({
+        label: m.name,
+        data: [{ x: m.hrTime, y: m.decRate, r: Math.sqrt(m.deals) * 3 }],
+        backgroundColor: colorByRole(m.role),
+      }))
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: HR${ctx.raw.x}分 / 決裁同席${ctx.raw.y}%` } } },
+      scales: {
+        x: { title: { display: true, text: '要件ヒアリング時間（分）' }, min: 0, max: 55 },
+        y: { title: { display: true, text: '決裁者同席率（%）' }, min: 0, max: 100 }
+      }
+    }
+  });
+}
+
+let detailCharts = {};
+function renderDetailCharts() {
+  Object.values(detailCharts).forEach(c => c && c.destroy && c.destroy());
+  detailCharts.radar = new Chart(document.getElementById('chartDetailRadar'), {
+    type: 'radar',
+    data: {
+      labels: ['要件HR', '仮説構築', '顧客心理', '決裁者AP', 'フォロー', 'クロージング'],
+      datasets: [
+        { label: '本人（宮田様）', data: [4.9, 4.8, 4.7, 4.6, 4.5, 4.4], borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.2)', borderWidth: 2 },
+        { label: 'チーム平均', data: [3.2, 3.3, 3.2, 3.0, 3.1, 3.1], borderColor: '#9ca3af', backgroundColor: 'rgba(156,163,175,0.15)', borderWidth: 1.5, borderDash: [5, 5] }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { r: { beginAtZero: true, max: 5 } } }
+  });
+
+  // speaker timeline (mock)
+  const track = document.getElementById('speakerTimeline');
+  const segments = [
+    { type: 'ourside', pct: 8 },
+    { type: 'customer', pct: 14 },
+    { type: 'ourside', pct: 6 },
+    { type: 'customer', pct: 22 },
+    { type: 'silence', pct: 2 },
+    { type: 'ourside', pct: 10 },
+    { type: 'customer', pct: 15 },
+    { type: 'ourside', pct: 8 },
+    { type: 'customer', pct: 7 },
+    { type: 'silence', pct: 4 },
+    { type: 'ourside', pct: 4 },
+  ];
+  track.innerHTML = segments.map(s => `<div class="timeline-seg ${s.type}" style="width:${s.pct}%"></div>`).join('');
+}
+
+renderTable();
+</script>
+
+</body>
+</html>
